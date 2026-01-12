@@ -1,0 +1,7 @@
+This is the app where users can post something
+> Users can write post 
+> We have to create users 
+> Login, Logout and register functionalities 
+> post creation 
+> post like 
+> post delete 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notifications</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="bg-white shadow px-6 py-4 flex justify-between items-center">
+    <a href="/feed" class="text-blue-500 font-medium">
+        ← Back to Feed
+    </a>
+
+    <h2 class="font-semibold text-gray-700">
+        Notifications
+    </h2>
+
+    <a href="/profile" class="text-blue-500 font-medium">
+        My Profile
+    </a>
+    </div>
+
+
+<div class="max-w-xl mx-auto mt-8 bg-white rounded shadow">
+
+  <h2 class="text-xl font-semibold p-4 border-b">
+    Notifications
+  </h2>
+
+  <% if (notifications.length === 0) { %>
+    <p class="p-4 text-gray-500">No notifications yet</p>
+  <% } %>
+
+  <% notifications.forEach(n => { %>
+  <div class="p-4 border-b hover:bg-gray-50">
+
+    <!-- Who did it -->
+    <p class="text-sm text-gray-700">
+    <strong><%= n.from.username %></strong>
+
+    <% if (n.type === "like") { %>
+        liked your post
+    <% } else if (n.type === "comment") { %>
+        commented on your post
+    <% } else if (n.type === "follow") { %>
+        started following you
+    <% } else if(n.type === "message") { %>
+        <a href="/chat/<%= n.from._id %>" 
+        class="block p-2 hover:bg-gray-100">
+        <strong><%= n.from.username %></strong> sent you a message
+    </a>
+    <% } %>
+    </p>
+
+
+
+    <!-- Show small post preview -->
+    <% if (n.post) { %>
+      <p class="text-sm text-gray-500 italic mt-1">
+        "<%= n.post.content.substring(0, 60) %>..."
+      </p>
+    <% } %>
+
+    <!-- Time -->
+    <p class="text-xs text-gray-400 mt-1">
+      <%= new Date(n.createdAt).toLocaleString() %>
+    </p>
+
+    <!-- View post -->
+    <% if (n.post) { %>
+      <a href="/post/<%= n.post._id %>" 
+         class="text-xs text-blue-500 hover:underline">
+        View post
+      </a>
+    <% } %>
+
+  </div>
+<% }) %>
+
+
+
+</div>
+
+</body>
+</html>
